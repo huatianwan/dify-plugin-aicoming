@@ -9,6 +9,11 @@ Official Dify tool plugin for **[AIComing — AI Token Marketplace](https://aico
 - **Chat Completion (`chat_completion`)**: Call **DeepSeek V4.1 Flash, DeepSeek V4 Pro, Qwen 3.8 Max/Flash, Kimi K3.1 Pro, GLM 5.4, Claude Sonnet 5.5, GPT-6.3 Astra, Gemini 4 Neon, Grok 4.7**, or any custom live slug via `POST /v1/chat/completions`.
 - **Generate Image (`generate_image`)**: Generate high-resolution images with **Doubao Seedream 5.0 Lite, GPT Image 2.6 Sunburst, Midjourney v8.2**, or any custom live image model slug (`POST /v1/images/generations`) with optional image blob download.
 
+## Why AIComing (Beyond Generic OpenAI Proxies)
+
+- **Unified async China video pipeline**: First-class `/v1/videos` job submission, `/v1/assets` reference image upload with active-state polling, free status polling, and optional MP4 binary blob streaming for Kling 4.5, Seedance 2.5, Wan 4.0, Vidu Q4, and MiniMax Hailuo 2.3.
+- **Multi-provider transparency & resilience**: Real-time price/uptime comparison across competing upstream providers with automatic routing failover behind one key.
+
 ## Credentials
 
 | Field | Value |
@@ -24,6 +29,7 @@ Official Dify tool plugin for **[AIComing — AI Token Marketplace](https://aico
 
 ## Links
 
+- Source Repository: https://github.com/huatianwan/dify-plugin-aicoming
 - Website (EN): https://aicoming.top/en
 - Live Model Catalog: https://aicoming.top/en/models
 - Free LLM & Video API Price Calculator: https://aicoming.top/en/tools/api-price-calculator
