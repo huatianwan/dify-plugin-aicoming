@@ -1,0 +1,32 @@
+version: 0.1.0
+type: plugin
+author: huatianwan
+name: aicoming
+label:
+  en_US: AIComing
+  zh_Hans: AIComing
+description:
+  en_US: "Official AIComing AI Token Marketplace plugin: Kling 4.5, Seedance 2.5, Wan 4.0, Vidu Q4, MiniMax Hailuo 2.3 video APIs (with /v1/assets upload & free async polling), plus DeepSeek, Qwen, Kimi, GLM, Claude, GPT, Gemini chat and image generation via one API key."
+  zh_Hans: "AIComing AI 词元交易平台官方 Dify 插件：一个 Key 调用可灵 Kling 4.5、Seedance 2.5、Wan 4.0、Vidu Q4、MiniMax Hailuo 2.3 视频 API（含 /v1/assets 参考图上传与免费轮询），以及 DeepSeek、Qwen、Kimi、GLM、Claude、GPT、Gemini 对话与生图。"
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/aicoming.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.0.0"
+privacy: PRIVACY.md
+created_at: "2026-12-22T00:00:00Z"
+verified: false

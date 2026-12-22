@@ -1,0 +1,83 @@
+identity:
+  name: generate_image
+  author: huatianwan
+  label:
+    en_US: Generate Image
+    zh_Hans: 生成图片（Seedream / GPT Image / Midjourney）
+description:
+  human:
+    en_US: "Generate images through AIComing POST /v1/images/generations and optionally return the image file blob."
+    zh_Hans: "通过 POST /v1/images/generations 生成图片，并可选直接返回图片文件。"
+  llm: "Generate an image via AIComing image APIs (Doubao Seedream 5.0 Lite, GPT Image 2.6, Midjourney v8.2)."
+parameters:
+  - name: model
+    type: select
+    required: true
+    default: doubao-seedream-5-0-lite
+    label:
+      en_US: Image Model
+      zh_Hans: 生图模型
+    human_description:
+      en_US: "Select an image model (or override with Custom Model Slug)."
+      zh_Hans: "选择生图模型（或填写 Custom Model Slug）。"
+    form: form
+    options:
+      - value: doubao-seedream-5-0-lite
+        label: { en_US: "Doubao Seedream 5.0 Lite", zh_Hans: "Doubao Seedream 5.0 Lite" }
+      - value: gpt-image-2.6-sunburst
+        label: { en_US: "GPT Image 2.6 Sunburst", zh_Hans: "GPT Image 2.6 Sunburst" }
+      - value: midjourney-imagine-v8.2
+        label: { en_US: "Midjourney v8.2", zh_Hans: "Midjourney v8.2" }
+  - name: custom_model
+    type: string
+    required: false
+    label:
+      en_US: Custom Model Slug
+      zh_Hans: 自定义模型 Slug
+    human_description:
+      en_US: "Optional exact slug from GET /v1/models."
+      zh_Hans: "可选，填写精确模型名。"
+    form: form
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: "Image generation prompt."
+      zh_Hans: "描述你想生成的画面。"
+    llm_description: "Detailed image generation prompt."
+    form: llm
+  - name: size
+    type: select
+    required: false
+    default: "1024x1024"
+    label:
+      en_US: Size
+      zh_Hans: 尺寸
+    human_description:
+      en_US: "Output image dimensions."
+      zh_Hans: "输出图片尺寸。"
+    form: form
+    options:
+      - value: "1024x1024"
+        label: { en_US: "1024x1024", zh_Hans: "1024x1024" }
+      - value: "1024x1792"
+        label: { en_US: "1024x1792", zh_Hans: "1024x1792" }
+      - value: "1792x1024"
+        label: { en_US: "1792x1024", zh_Hans: "1792x1024" }
+  - name: download_image
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Download Image Blob
+      zh_Hans: 下载图片文件
+    human_description:
+      en_US: "Fetch the returned image URL into Dify outputs."
+      zh_Hans: "自动下载图片作为 Dify 文件输出。"
+    form: form
+extra:
+  python:
+    source: tools/generate_image.py

@@ -1,0 +1,102 @@
+identity:
+  name: chat_completion
+  author: huatianwan
+  label:
+    en_US: Chat Completion
+    zh_Hans: 对话补全（DeepSeek / Qwen / Kimi / Claude / GPT）
+description:
+  human:
+    en_US: "Call 128+ OpenAI-compatible LLMs through AIComing POST /v1/chat/completions."
+    zh_Hans: "通过统一 OpenAI 兼容接口调用 DeepSeek、Qwen、Kimi、GLM、Claude、GPT、Gemini 等主流大模型。"
+  llm: "Generate text, prompts, summaries, or reasoning responses via AIComing LLMs."
+parameters:
+  - name: model
+    type: select
+    required: true
+    default: deepseek-v4.1-flash
+    label:
+      en_US: LLM Model
+      zh_Hans: 对话模型
+    human_description:
+      en_US: "Select an LLM slug (or override with Custom Model Slug)."
+      zh_Hans: "选择主流大模型（如需其他型号请填 Custom Model Slug）。"
+    form: form
+    options:
+      - value: deepseek-v4.1-flash
+        label: { en_US: "DeepSeek V4.1 Flash", zh_Hans: "DeepSeek V4.1 Flash" }
+      - value: deepseek-v4-pro
+        label: { en_US: "DeepSeek V4 Pro", zh_Hans: "DeepSeek V4 Pro" }
+      - value: qwen3.8-max
+        label: { en_US: "Qwen 3.8 Max", zh_Hans: "Qwen 3.8 Max" }
+      - value: qwen3.8-flash
+        label: { en_US: "Qwen 3.8 Flash", zh_Hans: "Qwen 3.8 Flash" }
+      - value: kimi-k3.1-pro
+        label: { en_US: "Kimi K3.1 Pro", zh_Hans: "Kimi K3.1 Pro" }
+      - value: glm-5.4
+        label: { en_US: "GLM 5.4", zh_Hans: "GLM 5.4" }
+      - value: claude-sonnet-5-5
+        label: { en_US: "Claude Sonnet 5.5", zh_Hans: "Claude Sonnet 5.5" }
+      - value: gpt-6.3-astra
+        label: { en_US: "GPT-6.3 Astra", zh_Hans: "GPT-6.3 Astra" }
+      - value: gemini-4-neon
+        label: { en_US: "Gemini 4 Neon", zh_Hans: "Gemini 4 Neon" }
+      - value: grok-4.7
+        label: { en_US: "Grok 4.7", zh_Hans: "Grok 4.7" }
+  - name: custom_model
+    type: string
+    required: false
+    label:
+      en_US: Custom Model Slug
+      zh_Hans: 自定义模型 Slug
+    human_description:
+      en_US: "Optional exact slug from GET /v1/models to override the dropdown."
+      zh_Hans: "可选，填写精确模型名覆盖下拉框。"
+    form: form
+  - name: system_prompt
+    type: string
+    required: false
+    label:
+      en_US: System Prompt
+      zh_Hans: 系统提示词
+    human_description:
+      en_US: "Optional system instruction."
+      zh_Hans: "可选的系统指令。"
+    form: llm
+  - name: user_message
+    type: string
+    required: true
+    label:
+      en_US: User Message
+      zh_Hans: 用户消息
+    human_description:
+      en_US: "Prompt or message sent to the model."
+      zh_Hans: "发送给模型的提问或正文。"
+    llm_description: "The user prompt to send to the selected LLM."
+    form: llm
+  - name: max_tokens
+    type: number
+    required: false
+    min: 1
+    max: 65536
+    label:
+      en_US: Max Tokens
+      zh_Hans: 最大输出 Tokens
+    human_description:
+      en_US: "Optional upper bound on generated tokens."
+      zh_Hans: "可选，最大输出长度。"
+    form: form
+  - name: temperature
+    type: number
+    required: false
+    min: 0
+    max: 2
+    label:
+      en_US: Temperature
+      zh_Hans: 采样温度
+    human_description:
+      en_US: "Optional sampling temperature (omit to use model default)."
+      zh_Hans: "可选，留空则使用模型默认值。"
+    form: form
+extra:
+  python:
+    source: tools/chat_completion.py

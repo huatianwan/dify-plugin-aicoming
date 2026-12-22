@@ -1,0 +1,175 @@
+identity:
+  name: generate_video
+  author: huatianwan
+  label:
+    en_US: Generate Video
+    zh_Hans: 生成视频（Kling / Seedance / Wan / Hailuo）
+description:
+  human:
+    en_US: "Submit async AI video jobs (POST /v1/videos), poll status for free until completed, and optionally return the MP4 file blob."
+    zh_Hans: "提交异步视频生成任务（POST /v1/videos），免费轮询至完成，并可选返回 MP4 视频文件。"
+  llm: "Generate an AI video clip using AIComing video models (Kling 4.5, Seedance 2.5, Wan 4.0, Vidu Q4, MiniMax Hailuo 2.3, Veo 3.1, Sora 2)."
+parameters:
+  - name: model
+    type: select
+    required: true
+    default: seedance-2.5
+    label:
+      en_US: Video Model
+      zh_Hans: 视频模型
+    human_description:
+      en_US: "Choose a flagship video generation model (or override with Custom Model Slug)."
+      zh_Hans: "选择主流视频生成模型（如需其他型号请填 Custom Model Slug）。"
+    form: form
+    options:
+      - value: kling-4.5
+        label: { en_US: "Kling 4.5", zh_Hans: "Kling 4.5" }
+      - value: kling-v4
+        label: { en_US: "Kling v4", zh_Hans: "Kling v4" }
+      - value: seedance-2.5
+        label: { en_US: "Seedance 2.5", zh_Hans: "Seedance 2.5" }
+      - value: seedance-2.0
+        label: { en_US: "Seedance 2.0", zh_Hans: "Seedance 2.0" }
+      - value: wan-4.0-happywan-item
+        label: { en_US: "Wan 4.0", zh_Hans: "Wan 4.0" }
+      - value: wan3.0-video
+        label: { en_US: "Wan 3.0 Video", zh_Hans: "Wan 3.0 Video" }
+      - value: viduq4-preview
+        label: { en_US: "Vidu Q4 Preview", zh_Hans: "Vidu Q4 Preview" }
+      - value: minimax-hailuo-2.3
+        label: { en_US: "MiniMax Hailuo 2.3", zh_Hans: "MiniMax Hailuo 2.3" }
+      - value: veo3.1-fast
+        label: { en_US: "Veo 3.1 Fast", zh_Hans: "Veo 3.1 Fast" }
+      - value: sora-2
+        label: { en_US: "Sora 2", zh_Hans: "Sora 2" }
+  - name: custom_model
+    type: string
+    required: false
+    label:
+      en_US: Custom Model Slug
+      zh_Hans: 自定义模型 Slug
+    human_description:
+      en_US: "Optional exact slug from GET /v1/models to override the dropdown."
+      zh_Hans: "可选，填写 /v1/models 中的精确模型名以覆盖下拉框。"
+    form: form
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: "Video scene, camera motion, lighting, and style prompt."
+      zh_Hans: "描述视频画面、运镜、光线和风格。"
+    llm_description: "Detailed scene prompt describing the desired video clip."
+    form: llm
+  - name: resolution
+    type: select
+    required: false
+    default: "720p"
+    label:
+      en_US: Resolution
+      zh_Hans: 分辨率
+    human_description:
+      en_US: "Output resolution tier."
+      zh_Hans: "输出分辨率。"
+    form: form
+    options:
+      - value: "480p"
+        label: { en_US: "480p", zh_Hans: "480p" }
+      - value: "720p"
+        label: { en_US: "720p", zh_Hans: "720p" }
+      - value: "1080p"
+        label: { en_US: "1080p", zh_Hans: "1080p" }
+  - name: seconds
+    type: number
+    required: false
+    default: 5
+    min: 1
+    max: 30
+    label:
+      en_US: Duration (Seconds)
+      zh_Hans: 时长（秒）
+    human_description:
+      en_US: "Requested clip length in seconds (model-dependent)."
+      zh_Hans: "视频时长（秒，视模型支持范围）。"
+    form: form
+  - name: aspect_ratio
+    type: select
+    required: false
+    default: "16:9"
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画面比例
+    human_description:
+      en_US: "Output frame aspect ratio."
+      zh_Hans: "输出画面比例。"
+    form: form
+    options:
+      - value: "16:9"
+        label: { en_US: "16:9", zh_Hans: "16:9" }
+      - value: "9:16"
+        label: { en_US: "9:16", zh_Hans: "9:16" }
+      - value: "1:1"
+        label: { en_US: "1:1", zh_Hans: "1:1" }
+  - name: image_urls
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URLs
+      zh_Hans: 参考图链接（逗号分隔）
+    human_description:
+      en_US: "Optional comma-separated public URLs or asset://aic_... URIs from Upload Character Asset."
+      zh_Hans: "可选，逗号分隔的图片 URL 或 Upload Character Asset 返回的 asset://aic_...。"
+    form: llm
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Wait for Completion
+      zh_Hans: 等待生成完成
+    human_description:
+      en_US: "Poll GET /v1/videos/{id} for free until completed (never resubmits)."
+      zh_Hans: "免费轮询任务直到完成（绝不重复提交计费）。"
+    form: form
+  - name: download_mp4
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Download MP4 Blob
+      zh_Hans: 下载 MP4 文件
+    human_description:
+      en_US: "Stream the completed video from GET /v1/videos/{id}/content into Dify outputs."
+      zh_Hans: "任务完成后下载 MP4 视频文件并直接作为 Dify 文件输出。"
+    form: form
+  - name: poll_interval_seconds
+    type: number
+    required: false
+    default: 4
+    min: 1
+    max: 30
+    label:
+      en_US: Poll Interval (s)
+      zh_Hans: 轮询间隔（秒）
+    human_description:
+      en_US: "Seconds between status checks."
+      zh_Hans: "轮询状态间隔秒数。"
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 300
+    min: 10
+    max: 340
+    label:
+      en_US: Max Wait (s)
+      zh_Hans: 最大等待时间（秒）
+    human_description:
+      en_US: "Maximum seconds to poll before timing out safely without resubmitting."
+      zh_Hans: "最长轮询等待秒数。"
+    form: form
+extra:
+  python:
+    source: tools/generate_video.py

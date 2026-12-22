@@ -1,0 +1,48 @@
+identity:
+  author: huatianwan
+  name: aicoming
+  label:
+    en_US: AIComing
+    zh_Hans: AIComing
+  description:
+    en_US: "AI Token Marketplace: 277+ LLMs & 89+ video APIs (Kling 4.5, Seedance 2.5, Wan 4.0, DeepSeek, Qwen, Kimi, Claude, GPT) via one OpenAI-compatible API key."
+    zh_Hans: "AI 词元交易平台：一个 Key 调用 277+ 主流大模型与 89+ 视频 API（可灵 4.5、Seedance 2.5、Wan 4.0、DeepSeek、Qwen、Kimi 等）。"
+  icon: icon.svg
+  tags:
+    - videos
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API Key
+      zh_Hans: API Key
+    placeholder:
+      en_US: sk-...
+      zh_Hans: sk-...
+    help:
+      en_US: "Create an API key at aicoming.top/console (Email, Google, or GitHub login; no Chinese phone number; 0% USDT/USDC deposit fee)."
+      zh_Hans: "前往 aicoming.top/console 创建 API Key（支持邮箱/Google/GitHub 登录）。"
+    url: https://aicoming.top/console
+  base_url:
+    type: text-input
+    required: false
+    default: https://api.gptcoming.cn/v1
+    label:
+      en_US: Base URL
+      zh_Hans: API 加速地址（Base URL）
+    placeholder:
+      en_US: https://api.gptcoming.cn/v1
+      zh_Hans: https://api.gptcoming.cn/v1
+    help:
+      en_US: "Official AIComing OpenAI-compatible API endpoint. Leave default unless targeting a custom storefront."
+      zh_Hans: "官方 OpenAI 兼容 API 地址，默认保持 https://api.gptcoming.cn/v1。"
+tools:
+  - tools/generate_video.yaml
+  - tools/upload_character_asset.yaml
+  - tools/chat_completion.yaml
+  - tools/generate_image.yaml
+extra:
+  python:
+    source: provider/aicoming.py

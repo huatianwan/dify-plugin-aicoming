@@ -1,0 +1,73 @@
+identity:
+  name: upload_character_asset
+  author: huatianwan
+  label:
+    en_US: Upload Character Asset
+    zh_Hans: 上传角色参考资产（/v1/assets）
+description:
+  human:
+    en_US: "Register a portrait or reference image via POST /v1/assets and wait until status is active, returning an asset://aic_... URI."
+    zh_Hans: "通过 POST /v1/assets 注册人像/角色参考图，并等待变为 active 返回 asset://aic_...。"
+  llm: "Upload a portrait/character reference image URL to AIComing /v1/assets and return its reusable asset://aic_... URI for video generation."
+parameters:
+  - name: image_url
+    type: string
+    required: true
+    label:
+      en_US: Image URL
+      zh_Hans: 参考图片链接
+    human_description:
+      en_US: "Public HTTPS image URL containing the character or portrait."
+      zh_Hans: "公网可访问的角色/人像图片 HTTPS URL。"
+    llm_description: "Public HTTPS URL of the portrait/reference image."
+    form: llm
+  - name: asset_name
+    type: string
+    required: false
+    label:
+      en_US: Asset Name
+      zh_Hans: 资产名称
+    human_description:
+      en_US: "Optional label for identifying the asset."
+      zh_Hans: "可选，便于识别的资产名。"
+    form: form
+  - name: wait_for_active
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Wait Until Active
+      zh_Hans: 等待资产就绪
+    human_description:
+      en_US: "Poll GET /v1/assets/{id} until status is active."
+      zh_Hans: "轮询至资产状态变为 active。"
+    form: form
+  - name: poll_interval_seconds
+    type: number
+    required: false
+    default: 3
+    min: 1
+    max: 30
+    label:
+      en_US: Poll Interval (s)
+      zh_Hans: 轮询间隔（秒）
+    human_description:
+      en_US: "Seconds between asset status checks."
+      zh_Hans: "轮询间隔秒数。"
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 120
+    min: 10
+    max: 300
+    label:
+      en_US: Max Wait (s)
+      zh_Hans: 最大等待时间（秒）
+    human_description:
+      en_US: "Maximum seconds to wait for active status."
+      zh_Hans: "最大等待秒数。"
+    form: form
+extra:
+  python:
+    source: tools/upload_character_asset.py
