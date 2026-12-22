@@ -18,7 +18,7 @@ When you invoke a tool or validate credentials, the plugin transmits only the in
 
 ## Third-Party Processing
 
-API requests are processed by the upstream endpoint configured in `base_url` (by default `https://api.gptcoming.cn/v1`, operated by AIComing — https://aicoming.top/en). Please review AIComing's terms and avoid submitting regulated personal data unless authorized.
+API requests are processed by the upstream endpoint configured in `base_url` (by default `https://api.gptcoming.cn/v1`, operated by AIComing / Nanjing Yushun Intelligent Technology Co., Ltd. — https://aicoming.top/en). Please review AIComing's terms and avoid submitting regulated personal data unless authorized.
 
 ## Contact
 
