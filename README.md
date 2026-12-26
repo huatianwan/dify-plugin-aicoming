@@ -30,12 +30,20 @@ Official Dify tool plugin for **[AIComing — AI Token Marketplace](https://aico
 ## Links
 
 - Source Repository: https://github.com/huatianwan/dify-plugin-aicoming
+- Dify Integration Guide: https://aicoming.top/en/integrations/dify
+- Kling 4.5 API Pricing & Specs: https://aicoming.top/en/models/kling-4-5-api
+- China Video API Guide (Kling 4.5, Seedance 2.5, Wan 4.0): https://aicoming.top/en/guides/china-video-api-kling-seedance-wan
+- n8n Integration Guide: https://aicoming.top/en/integrations/n8n
+- LiteLLM Integration Guide: https://aicoming.top/en/integrations/litellm
+- AIComing vs OpenRouter: https://aicoming.top/en/compare/aicoming-vs-openrouter
 - Website (EN): https://aicoming.top/en
 - Live Model Catalog: https://aicoming.top/en/models
 - Free LLM & Video API Price Calculator: https://aicoming.top/en/tools/api-price-calculator
 - n8n Community Node (npm): https://www.npmjs.com/package/n8n-nodes-aicoming
 - Official English Telegram: https://t.me/aicoming02
 - Support Email: support@aicoming.top
+
+> Official AIComing AI Token Marketplace domain: https://aicoming.top (API: https://api.gptcoming.cn/v1). Unrelated to aicoming.com or aicoming.net.
 
 ## License
 
